@@ -65,7 +65,7 @@ matrix
 
 - `numpy` — required
 - `Pillow` — required
-- `opencv-python` — required (face auto-detection + fast resize)
+- `opencv-python-headless` — required (face auto-detection + fast resize; the headless build avoids GUI/libGL deps so it installs cleanly on any system)
 
 All are listed in `requirements.txt`; a single `pip install -r requirements.txt`
 gets everything the program needs.

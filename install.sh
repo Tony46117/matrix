@@ -5,10 +5,14 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST_DIR="${HOME}/.local/bin"
 
-echo "==> Installing dependencies (numpy, Pillow)..."
-if ! python3 -m pip install -r "${SCRIPT_DIR}/requirements.txt" 2>/dev/null; then
+echo "==> Installing dependencies (numpy, Pillow, OpenCV)..."
+if ! python3 -m pip install -r "${SCRIPT_DIR}/requirements.txt" 2>/tmp/matrix-pip.log; then
   echo "    bare pip failed (PEP 668 externally-managed env?), retrying with --break-system-packages..."
-  python3 -m pip install --break-system-packages -r "${SCRIPT_DIR}/requirements.txt"
+  if ! python3 -m pip install --break-system-packages -r "${SCRIPT_DIR}/requirements.txt" 2>>/tmp/matrix-pip.log; then
+    echo "!! Dependency install failed. Fix pip, then re-run ./install.sh" >&2
+    echo "   see /tmp/matrix-pip.log for details" >&2
+    exit 1
+  fi
 fi
 
 mkdir -p "${DEST_DIR}"

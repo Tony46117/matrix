@@ -21,6 +21,9 @@ Examples:
     matrix --ghost 0.5          # brighter static face behind the rain
     matrix --speed 2 --fps 60   # faster rain
 
+Dependencies (numpy, Pillow, opencv-python-headless) are listed in
+requirements.txt — install them once with: pip install -r requirements.txt
+
 Press Ctrl+C to exit (restores the terminal).
 """
 
